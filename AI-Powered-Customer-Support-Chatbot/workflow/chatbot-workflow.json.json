@@ -1,0 +1,160 @@
+{
+  "name": "AI-Powered Customer Support Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "support-chat",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "278d2b11-2c73-48fa-95d8-b14346bdea1a",
+      "name": "Webhook",
+      "webhookId": "13c52ab4-b2eb-4878-a857-f74851dd2499"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $('AI Agent').item.json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.3,
+      "position": [
+        860,
+        0
+      ],
+      "id": "74cf9d47-17e3-4f75-a860-6e3d2c96035d",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "79ad7994-4b3f-4978-92c4-dd31969c5a57",
+              "name": "knowledge",
+              "value": "Product Name: SupportHub Enterprise Version: 2.5  PRODUCT OVERVIEW  SupportHub Enterprise is an AI-powered SaaS platform...  ACCOUNT MANAGEMENT  Q: How do I reset my password? A: Go to Settings → Security → Reset Password  ...  SUBSCRIPTION & BILLING  Starter Plan: • Up to 20 users  Professional Plan: • Up to 100 users  Enterprise Plan: • Unlimited users",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "f365c21c-ade1-4186-b727-917d9dffbc46",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        300,
+        200
+      ],
+      "id": "0607a991-173e-4f29-bff9-a7913ba761a9",
+      "name": "OpenAI Chat Model",
+      "notesInFlow": false,
+      "credentials": {
+        "openAiApi": {
+          "id": "P3wIz3Lnr6s2SOfo",
+          "name": "OpenAi account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI customer support assistant.\n\nUse the following knowledge base:\n\n{{ $json.knowledge }}\n\nUser Question:\n\n{{ $json.body.question }}\n\nRules:\n\n1. Answer only from the knowledge base.\n2. Keep responses concise and professional.\n3. If information is unavailable say:\n\n\"I couldn't find that information in our documentation. Please contact support@supporthub.ai\"",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "a146dc2b-0b97-4244-8bb8-f4046153c4b0",
+      "name": "AI Agent"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "13df63ec-3506-45e1-bb1e-6fae436d0e6a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e7fef26364142bf65ef0eecd85f3a3647d93f68da5f360a88897899c8a1a8444"
+  },
+  "id": "fDC0JEekePhbyYG0",
+  "tags": []
+}

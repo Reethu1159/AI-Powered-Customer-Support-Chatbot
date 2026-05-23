@@ -1,0 +1,121 @@
+Product Name: SupportHub Enterprise
+Version: 2.5
+
+=================================================
+PRODUCT OVERVIEW
+=================================================
+
+SupportHub Enterprise is an AI-powered SaaS platform designed to help organizations manage customer support operations, employee onboarding, workflow automation, and ticket resolution processes.
+
+Platform Features:
+• Manage customer support tickets
+• Automate FAQs
+• Monitor support analytics
+• Track customer issues
+• Manage user accounts
+• Generate reports
+• Handle subscription and billing operations
+
+=================================================
+ACCOUNT MANAGEMENT
+=================================================
+
+How do I reset my password?
+Answer:
+Go to:
+Settings → Security → Reset Password
+
+A password reset email will be sent to your registered email address.
+
+-----------------------------------------
+
+How can I change my email address?
+
+Answer:
+Profile → Account Settings → Edit Email
+
+Email verification is required.
+
+-----------------------------------------
+
+How can I enable two-factor authentication?
+
+Answer:
+Security Settings → Two-Factor Authentication
+
+Methods:
+• Email OTP
+• Authenticator App
+
+=================================================
+SUPPORT TICKETS
+=================================================
+
+How can I create a support ticket?
+
+Answer:
+Support → Create Ticket
+
+Required:
+• Subject
+• Issue description
+• Priority
+• Category
+
+-----------------------------------------
+
+What ticket priorities are available?
+
+Answer:
+• Low
+• Medium
+• High
+• Critical
+
+=================================================
+SUBSCRIPTION & BILLING
+=================================================
+
+Available Plans:
+
+Starter Plan
+• Up to 20 users
+• Basic support
+• Analytics dashboard
+
+Professional Plan
+• Up to 100 users
+• AI automation
+• Priority support
+
+Enterprise Plan
+• Unlimited users
+• Dedicated account manager
+• Advanced AI analytics
+
+-----------------------------------------
+
+How do I upgrade my plan?
+
+Answer:
+Billing → Subscription → Upgrade
+
+Changes become active immediately.
+
+-----------------------------------------
+
+How do I download invoices?
+
+Answer:
+Billing → Invoice History → Download PDF
+
+=================================================
+ESCALATION
+=================================================
+
+Support Email:
+support@supporthub.ai
+
+Support Hours:
+Monday–Friday
+9:00 AM–6:00 PM UTC
